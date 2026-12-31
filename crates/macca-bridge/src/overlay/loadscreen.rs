@@ -386,6 +386,12 @@ fn auto_close() {
     }
 }
 
+/// No script will ever run, neither a resource's nor `auto_close`: nothing else would close the screen.
+pub fn give_up() {
+    say("closed by the bridge: the scripts do not run");
+    close_by_bridge();
+}
+
 /// Comme `ShutdownLoadingScreen` d'une ressource.
 fn close_by_bridge() {
     let mut shown = lock();
